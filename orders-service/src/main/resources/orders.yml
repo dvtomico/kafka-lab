@@ -1,0 +1,28 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: orders-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/kafka_lab}
+    username: ${DB_USER:kafka_lab}
+    password: ${DB_PASSWORD:kafka_lab}
+  flyway:
+    default-schema: sales
+    locations: classpath:db/migration/sales
+  jackson:
+    mapper:
+      allow-coercion-of-scalars: false
+    deserialization:
+      accept-float-as-int: false
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      acks: all
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.ByteArraySerializer
+      properties:
+        max.block.ms: 5000
+        request.timeout.ms: 3000
+        delivery.timeout.ms: 8000

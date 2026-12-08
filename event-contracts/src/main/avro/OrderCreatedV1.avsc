@@ -1,0 +1,13 @@
+{
+  "type": "record",
+  "name": "OrderCreatedV1",
+  "namespace": "com.kafkalab.events",
+  "doc": "A purchase recorded by the orders service.",
+  "fields": [
+    {"name": "eventId", "type": {"type": "string", "logicalType": "uuid"}, "doc": "Stable idempotency key."},
+    {"name": "orderId", "type": {"type": "string", "logicalType": "uuid"}},
+    {"name": "customerId", "type": {"type": "string", "logicalType": "uuid"}},
+    {"name": "totalCents", "type": "long"},
+    {"name": "occurredAt", "type": {"type": "long", "logicalType": "timestamp-millis"}}
+  ]
+}
